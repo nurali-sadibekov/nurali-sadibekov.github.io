@@ -1,0 +1,14 @@
+.DS_Store
+images/.DS_Store
+node_modules/
+exampleSite/.hugo_build.lock
+exampleSite/public/
+# --- private resume workflow ---
+# The plain-text resume must never be committed; only the encrypted resume.enc is.
+main.tex
+*.tex
+# Generated from resume.enc at build time
+data/resume.json
+public/
+resources/
+.hugo_build.lock

@@ -1,0 +1,44 @@
+{{- /* Original counter-scrolling carousel, one row per skill line in the resume. Context: the skills slice. */ -}}
+<div class="tech-carousel">
+    {{ range $i, $cat := . }}
+    {{ $row := $cat.items }}
+    {{ $n := len $row }}
+    {{ $k := int (math.Ceil (div 14.0 $n)) }}
+    <div class="carousel-container mb-2">
+        <h3 class="text-lg font-semibold text-text-secondary-light dark:text-text-secondary-dark px-2">{{ $cat.category }}</h3>
+        <div class="carousel-mask">
+        <div class="{{ if modBool $i 2 }}carousel-track-reverse{{ else }}carousel-track-left-to-right{{ end }}" style="animation-duration: {{ mul $k $n 3 }}s">
+            {{/* Track = two identical halves (needed for the seamless -50% loop); each half repeats the row until it is wider than the screen. */}}
+            {{ range seq 2 }}
+                {{ range seq $k }}
+                    {{ range $row }}
+                    <div class="carousel-item">
+                        {{ with .icon }}<i class="{{ . }}"></i>{{ end }}
+                        <span class="text-xl">{{ .name }}</span>
+                    </div>
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+        </div>
+        </div>
+    </div>
+    {{ end }}
+</div>
+<style>
+.tech-carousel { width: 100%; overflow: hidden; padding: 0; }
+.carousel-mask { overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+.carousel-container { width: 100%; overflow: hidden; }
+.carousel-track-left-to-right, .carousel-track-reverse { display: flex; width: fit-content; white-space: nowrap; }
+.carousel-track-left-to-right { animation: scroll-left-to-right 60s linear infinite; }
+.carousel-track-reverse { animation: scroll-reverse 60s linear infinite; }
+.carousel-item { display: flex; align-items: center; width: auto; padding: 0.5rem 0.5rem; margin: 0 0.5rem;
+    border-radius: 0.5rem; white-space: nowrap; gap: 0.5rem; }
+.carousel-item i { font-size: 2.25rem; }
+.carousel-item span { font-size: 1.25rem; font-weight: 500; }
+.carousel-container:hover .carousel-track-left-to-right,
+.carousel-container:hover .carousel-track-reverse { animation-play-state: paused; }
+@keyframes scroll-left-to-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+@keyframes scroll-reverse { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+</style>

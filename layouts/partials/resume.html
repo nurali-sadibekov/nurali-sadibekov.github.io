@@ -1,0 +1,11 @@
+{{- /* Returns the resume data generated from resume.enc (data/resume.json), with safe defaults
+       so the site still builds when the data file is missing. */ -}}
+{{- $defaults := dict
+    "author" (dict "name" "Portfolio" "location" "" "description" "" "links" slice)
+    "summary" ""
+    "skills" slice
+    "education" slice
+    "experience" slice
+    "projects" slice
+    "sections" slice -}}
+{{- return (merge $defaults (hugo.Data.resume | default dict)) -}}

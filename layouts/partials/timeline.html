@@ -1,0 +1,41 @@
+{{- /* Vertical timeline for education / experience / extra sections.
+       Context: a slice of entries (institution|company, degree|role|title, period, location, items).
+       Logo: static/logos/<urlized-organisation-name>.(png|svg|jpg|jpeg|webp), e.g. static/logos/xiamen-university-malaysia.png
+       Without a file, a monogram box in the same style is shown. */ -}}
+<div class="space-y-6 max-w-3xl mx-auto">
+    {{ range . }}
+    {{ $org := .company | default .institution | default "" }}
+    {{ $what := .role | default .degree | default .title | default "" }}
+    {{ $logo := "" }}
+    {{ range slice "png" "svg" "jpg" "jpeg" "webp" }}
+        {{ $p := printf "logos/%s.%s" ($org | urlize) . }}
+        {{ if and (not $logo) (fileExists (printf "static/%s" $p)) }}{{ $logo = $p }}{{ end }}
+    {{ end }}
+    {{ $initials := "" }}
+    {{ range first 2 (split $org " ") }}{{ $initials = printf "%s%s" $initials (substr . 0 1 | upper) }}{{ end }}
+    <div class="relative pl-8 before:content-[''] before:absolute before:left-0 before:top-0 before:w-[2px] before:h-full before:bg-gray-700 before:rounded-full">
+        <div class="absolute -left-1.5 top-0 w-2 h-2 bg-gray-700 rounded-full"></div>
+        <div class="flex items-start gap-4">
+            <div class="shrink-0 w-14 h-14 rounded-lg border border-border-primary-light dark:border-border-primary-dark flex items-center justify-center overflow-hidden {{ if $logo }}bg-white p-1.5{{ else }}bg-bg-primary-light dark:bg-bg-secondary-dark{{ end }}">
+                {{ if $logo }}
+                <img src="{{ $logo | absURL }}" alt="{{ $org }} logo" class="max-w-full max-h-full object-contain">
+                {{ else }}
+                <span class="text-lg font-bold text-text-secondary-light dark:text-text-secondary-dark">{{ $initials }}</span>
+                {{ end }}
+            </div>
+            <div class="min-w-0">
+                {{ if $org }}<div class="text-gray-400 text-xl mb-1">{{ $org }}</div>{{ end }}
+                {{ if $what }}<p class="text-2xl font-semibold">{{ $what }}</p>{{ end }}
+                {{ with .subtitle }}<p class="text-gray-400">{{ . }}</p>{{ end }}
+                {{ with .period }}<p class="text-gray-400 font-semibold">{{ . }}</p>{{ end }}
+                {{ with .location }}<p class="text-gray-400 text-sm">{{ . }}</p>{{ end }}
+                {{ with .items }}
+                <ul class="mt-2 list-disc ml-5 space-y-1 text-gray-400">
+                    {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+                </ul>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+    {{ end }}
+</div>

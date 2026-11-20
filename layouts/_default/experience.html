@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ $r := partial "resume.html" . }}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-5xl font-bold mb-8 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
+    {{ with $r.experience }}
+        {{ partial "timeline.html" . }}
+    {{ else }}
+        <p class="text-text-secondary-light dark:text-text-secondary-dark">No experience listed yet.</p>
+    {{ end }}
+
+    {{ with $r.education }}
+    <h2 class="text-3xl font-bold mt-16 mb-6 text-text-primary-light dark:text-text-primary-dark">{{ T "educationTitle" }}</h2>
+    {{ partial "timeline.html" . }}
+    {{ end }}
+</div>
+{{ end }}

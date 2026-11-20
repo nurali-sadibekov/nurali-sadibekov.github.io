@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{ $r := partial "resume.html" . }}
+{{ $author := $r.author }}
+<div class="w-full md:w-4/5 lg:w-3/5 mx-auto px-14 py-12">
+    {{ if not (hugo.Data.resume) }}
+    <div class="mb-8 max-w-3xl p-4 rounded-lg border border-yellow-500 text-yellow-600 dark:text-yellow-400">
+        No resume data found. Run <code>encrypt.bat</code> (with your main.tex), then <code>preview.bat</code>. See UPDATING.md.
+    </div>
+    {{ end }}
+    <!-- Hero -->
+    <section class="mb-16">
+        <div class="max-w-3xl ml-0 p-4 pb-2 border border-border-primary-light dark:border-border-primary-dark rounded-lg bg-bg-primary-light dark:bg-bg-secondary-dark shadow-lg relative">
+            <div class="text-left">
+                <h1 class="text-4xl font-bold mb-2 text-text-primary-light dark:text-text-primary-dark">{{ $author.name }}</h1>
+                {{ with $author.location }}
+                <p class="text-gray-400 mb-3 flex items-center text-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400" width="24" height="24" viewBox="-7 -2 24 24"><path fill="currentColor" d="M4 9.9A5.002 5.002 0 0 1 5 0a5 5 0 0 1 1 9.9V19a1 1 0 0 1-2 0V9.9zM5 8a3 3 0 1 0 0-6a3 3 0 0 0 0 6z"/></svg>
+                    {{ . }}
+                </p>
+                {{ end }}
+                {{ with $author.description }}<p class="text-xl mb-6 text-text-primary-light dark:text-text-primary-dark">{{ . }}</p>{{ end }}
+            </div>
+            <div class="mt-8 md:mt-0 flex flex-wrap justify-center gap-3 md:absolute md:top-4 md:right-4 md:flex-nowrap md:justify-end">
+                {{ partial "social-icons.html" $author }}
+            </div>
+        </div>
+    </section>
+
+    {{ with $r.skills }}
+    <section class="mb-20">
+        <h2 class="text-4xl font-bold mb-5">{{ T "skillsTitle" }}</h2>
+        {{ partial "skills-carousel.html" . }}
+    </section>
+    {{ end }}
+
+    {{ with $r.education }}
+    <section class="mb-20">
+        <h2 class="text-4xl font-bold mb-5">{{ T "educationTitle" }}</h2>
+        {{ partial "timeline.html" . }}
+    </section>
+    {{ end }}
+
+    {{ with $r.experience }}
+    <section class="mb-20">
+        <h2 class="text-4xl font-bold mb-5">{{ T "experienceTitle" }}</h2>
+        {{ partial "timeline.html" . }}
+    </section>
+    {{ end }}
+
+    {{ with $r.projects }}
+    <section class="mb-20">
+        <h2 class="text-2xl md:text-4xl font-bold mb-6 md:mb-8">{{ T "projectsTitle" }}</h2>
+        <div class="grid grid-cols-1 gap-6 md:gap-8 max-w-3xl mx-auto">
+            {{ range first 3 . }}{{ partial "project-card.html" . }}{{ end }}
+            {{ if gt (len .) 3 }}
+            <div class="flex justify-center">
+                <a href="{{ "projects/" | absURL }}" class="text-accent-light dark:text-accent-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors duration-200 text-lg">{{ T "viewAll" }}</a>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    {{ range $r.sections }}
+    <section class="mb-20">
+        <h2 class="text-4xl font-bold mb-5">{{ .title }}</h2>
+        {{ with .entries }}{{ partial "timeline.html" . }}{{ end }}
+        {{ with .text }}<p class="max-w-3xl text-text-secondary-light dark:text-text-secondary-dark text-lg">{{ . | markdownify }}</p>{{ end }}
+    </section>
+    {{ end }}
+</div>
+{{ end }}

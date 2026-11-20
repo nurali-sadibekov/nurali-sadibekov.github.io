@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $r := partial "resume.html" . }}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-5xl font-bold mb-6 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
+
+    {{ with $r.summary }}
+    <div class="bg-bg-primary-light dark:bg-bg-secondary-dark p-8 rounded-lg mb-8 border border-border-primary-light dark:border-border-primary-dark">
+        <p class="text-xl leading-relaxed text-text-secondary-light dark:text-text-secondary-dark">{{ . | markdownify }}</p>
+    </div>
+    {{ end }}
+
+    {{ with $r.skills }}
+    <div class="bg-bg-primary-light dark:bg-bg-secondary-dark p-6 md:p-8 rounded-lg mb-8 border border-border-primary-light dark:border-border-primary-dark">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-text-primary-light dark:text-text-primary-dark">{{ T "skillsTitle" }}</h2>
+        {{ partial "skills.html" . }}
+    </div>
+    {{ end }}
+
+    {{ with $r.education }}
+    <div class="bg-bg-primary-light dark:bg-bg-secondary-dark p-6 md:p-8 rounded-lg mb-8 border border-border-primary-light dark:border-border-primary-dark">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-text-primary-light dark:text-text-primary-dark">{{ T "educationTitle" }}</h2>
+        {{ partial "timeline.html" . }}
+    </div>
+    {{ end }}
+</div>
+{{ end }}

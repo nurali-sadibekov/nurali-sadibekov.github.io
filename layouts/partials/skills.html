@@ -1,0 +1,15 @@
+{{- /* Skill categories as pill rows. Context: the skills slice. */ -}}
+<div class="space-y-5 max-w-3xl">
+    {{ range . }}
+    <div>
+        <h3 class="text-lg font-semibold text-text-secondary-light dark:text-text-secondary-dark mb-2">{{ .category }}</h3>
+        <div class="flex flex-wrap gap-2">
+            {{ range .items }}
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 text-base rounded-md border border-border-primary-light dark:border-border-primary-dark bg-bg-primary-light dark:bg-bg-secondary-dark">
+                {{ with .icon }}<i class="{{ . }}"></i>{{ end }}{{ .name }}
+            </span>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+</div>

@@ -1,0 +1,30 @@
+baseURL = "https://nurali-sadibekov.github.io/"
+languageCode = "en-us"
+title = "Nurali Sadibekov"
+defaultContentLanguage = "en"
+
+# URL handling
+relativeURLs = true
+canonifyURLs = true
+
+# Everything shown on the site (name, skills, education, experience, projects, ...)
+# is generated from the encrypted resume into data/resume.json at build time.
+# See UPDATING.md. Nothing personal needs to be edited in this file.
+
+[menu]
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 1
+  [[menu.main]]
+    name = "Experience"
+    url = "/experience/"
+    weight = 2
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 3
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 4

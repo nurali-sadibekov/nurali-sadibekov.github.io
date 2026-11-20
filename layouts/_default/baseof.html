@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ $siteName := (partial "resume.html" .).author.name }}{{ if .IsHome }}{{ $siteName }}{{ else }}{{ .Title }} - {{ $siteName }}{{ end }}</title>
+        
+        <!-- Favicon here-->
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ "favicon_io/apple-touch-icon.png" | absURL }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon_io/favicon-32x32.png" | absURL }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon_io/favicon-16x16.png" | absURL }}">
+        <link rel="manifest" href="{{ "favicon_io/site.webmanifest" | absURL }}">        
+        <link rel="preload" href="{{ "css/tailwind.css" | absURL }}" as="style">
+        <link rel="preload" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" as="style">            
+        <style>
+            .carousel-item {
+                display: inline-block;
+                margin: 0 1rem;
+            }            
+            .tech-carousel {
+                overflow: hidden;
+                width: 100%;
+                padding: 1rem 0;
+            }
+            .carousel-track {
+                white-space: nowrap;
+            }
+        </style>
+        
+        <link rel="stylesheet" href="{{ "css/tailwind.css" | absURL }}">
+        <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+        <script>
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        </script>
+        <style>
+            :root {
+                color-scheme: light dark;
+            }
+            
+            .tech-icon {
+                filter: grayscale(100%) brightness(200%);
+                transition: all 0.3s ease;
+            }
+            .tech-icon:hover {
+                filter: none;
+            }
+            
+            @keyframes scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-100%);
+                }
+            }
+            
+            .tech-carousel {
+                width: 100%;
+                padding: 1rem 0;
+            }
+            
+            .tech-track {
+                width: fit-content;
+                animation: scroll 20s linear infinite;
+            }
+            
+            .tech-track:hover {
+                animation-play-state: paused;
+            }
+            
+            .tech-slide {
+                float: left;
+            }
+        </style>
+        <style>
+            .project-card { height: 100%; display: flex; flex-direction: column;
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+                transition: all .5s cubic-bezier(.4,0,.2,1);
+                background: linear-gradient(to bottom right, rgba(30,41,59,.5), rgba(30,41,59,.8)); backdrop-filter: blur(10px); }
+            .project-card:hover { transform: translateY(-5px);
+                box-shadow: 0 20px 25px -5px rgba(0,0,0,.2), 0 10px 10px -5px rgba(0,0,0,.1); border-color: rgba(59,130,246,.5); }
+            .aspect-w-16 { position: relative; padding-bottom: 56.25%; }
+            .aspect-w-16 > img { position: absolute; height: 100%; width: 100%; inset: 0; object-fit: cover; filter: saturate(1.1) contrast(1.1); }
+            @media (max-width: 767px) { .aspect-w-16 { padding-bottom: 75%; } }
+        </style>
+    </head>
+    <body class="min-h-screen bg-bg-primary-light dark:bg-bg-primary-dark text-text-primary-light dark:text-text-primary-dark">
+        {{ partial "header" . }}
+        <main>
+            {{ block "main" . }}{{ end }}
+        </main>
+        {{ partial "footer" . }}
+    </body>
+</html> 
