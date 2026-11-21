@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="w-full md:w-3/4 lg:w-1/2 mx-auto px-4 py-12">
+    <div class="max-w-3xl mx-auto p-8 border border-border-primary-light dark:border-border-primary-dark rounded-2xl bg-bg-primary-light dark:bg-bg-secondary-dark">
+        <h1 class="text-4xl font-bold mb-4 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
+        <div class="flex flex-wrap items-center gap-3 mb-8 text-sm text-text-secondary-light dark:text-text-secondary-dark">
+            {{ with .Params.type }}<span>{{ . }}</span>{{ end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            {{ with .Params.venue }}<span>· {{ . }}</span>{{ end }}
+            {{ with .Params.pdf }}<a href="{{ . | absURL }}" target="_blank" rel="noopener noreferrer" class="text-accent-light dark:text-accent-dark hover:underline">PDF</a>{{ end }}
+            {{ with .Params.link }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="text-accent-light dark:text-accent-dark hover:underline">Link</a>{{ end }}
+        </div>
+        <div class="prose dark:prose-invert max-w-none">{{ .Content }}</div>
+        <a href="{{ "publications/" | relURL }}" class="inline-block mt-8 text-accent-light dark:text-accent-dark hover:underline">← Publications</a>
+    </div>
+</div>
+{{ end }}

@@ -1,0 +1,44 @@
+{{ define "main" }}
+<div class="w-full md:w-3/4 lg:w-1/2 mx-auto px-4 py-12">
+    <h1 class="text-3xl md:text-5xl font-bold mb-8 md:mb-12 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
+    <div class="space-y-8 max-w-3xl mx-auto">
+        {{ range .Pages.ByDate.Reverse }}
+        <article class="group">
+            <div class="flex flex-wrap items-center gap-2 mb-2 text-sm text-text-secondary-light dark:text-text-secondary-dark">
+                {{ with .Params.type }}<span class="px-2 py-0.5 text-xs border border-border-primary-light dark:border-border-primary-dark rounded-md">{{ . }}</span>{{ end }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+                {{ with .Params.venue }}<span>· {{ . }}</span>{{ end }}
+            </div>
+            <h2 class="text-xl font-medium mb-2">
+                {{ if strings.TrimSpace .RawContent }}
+                <a href="{{ .RelPermalink }}" class="pub-title">{{ .Title }}</a>
+                {{ else }}
+                <span class="pub-title">{{ .Title }}</span>
+                {{ end }}
+            </h2>
+            {{ with .Description }}<p class="text-text-secondary-light dark:text-text-secondary-dark mb-3">{{ . }}</p>{{ end }}
+            <div class="flex flex-wrap gap-3 text-sm">
+                {{ if strings.TrimSpace .RawContent }}<a href="{{ .RelPermalink }}" class="pub-btn pub-btn-solid">Read</a>{{ end }}
+                {{ with .Params.pdf }}<a href="{{ . | absURL }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-outline">PDF</a>{{ end }}
+                {{ with .Params.link }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-outline">Link</a>{{ end }}
+            </div>
+        </article>
+        {{ else }}
+        <p class="text-text-secondary-light dark:text-text-secondary-dark">No publications yet.</p>
+        {{ end }}
+    </div>
+</div>
+
+<style>
+    .pub-title { color:#000; }
+    a.pub-title:hover { text-decoration:underline; }
+    .dark .pub-title { color:#fff; }
+    .pub-btn { display:inline-block; padding:.375rem 1rem; border-radius:.375rem; font-weight:500; text-decoration:none; border:1px solid #000; transition:opacity .2s; }
+    .pub-btn:hover { opacity:.75; }
+    .pub-btn-solid { background:#000; color:#fff; }
+    .pub-btn-outline { background:transparent; color:#000; }
+    .dark .pub-btn { border-color:#fff; }
+    .dark .pub-btn-solid { background:#fff; color:#000; }
+    .dark .pub-btn-outline { color:#fff; }
+</style>
+{{ end }}
