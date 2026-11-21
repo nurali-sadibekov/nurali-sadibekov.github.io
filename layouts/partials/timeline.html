@@ -13,7 +13,7 @@
     {{ end }}
     {{ $initials := "" }}
     {{ range first 2 (split $org " ") }}{{ $initials = printf "%s%s" $initials (substr . 0 1 | upper) }}{{ end }}
-    <div class="relative pl-8 before:content-[''] before:absolute before:left-0 before:top-0 before:w-[2px] before:h-full before:bg-gray-700 before:rounded-full">
+    <div class="relative">
         <div class="flex items-start gap-4">
             <div class="shrink-0 w-14 h-14 rounded-lg border border-border-primary-light dark:border-border-primary-dark flex items-center justify-center overflow-hidden {{ if $logo }}bg-white p-1.5{{ else }}bg-bg-primary-light dark:bg-bg-secondary-dark{{ end }}">
                 {{ if $logo }}

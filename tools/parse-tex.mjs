@@ -199,7 +199,7 @@ export function parseResume(tex) {
 
   // heading -> author (phone number is intentionally NOT published)
   const nameGroup = /\\textbf\s*\{/.exec(heading);
-  const author = { name: '', links: [] };
+  const author = { name: '', links: [], socials: [] };
   if (nameGroup) {
     const g = readGroup(heading, nameGroup.index + nameGroup[0].length - 1);
     if (g) author.name = plain(g[0]);
@@ -210,9 +210,9 @@ export function parseResume(tex) {
     const label = url && readGroup(heading, url[1]);
     if (!url || !label) continue;
     const u = url[0].trim();
-    if (u.startsWith('mailto:')) author.email = u.slice(7);
-    else if (/linkedin\.com\/in\/([^/?#]+)/i.test(u)) { author.linkedin = u; author.linkedin_username = u.match(/linkedin\.com\/in\/([^/?#]+)/i)[1]; }
-    else if (/github\.com\/([^/?#]+)/i.test(u)) { author.github = u; author.github_username = u.match(/github\.com\/([^/?#]+)/i)[1]; }
+    if (u.startsWith('mailto:')) { author.email = u.slice(7); author.socials.push('email'); }
+    else if (/linkedin\.com\/in\/([^/?#]+)/i.test(u)) { author.linkedin = u; author.linkedin_username = u.match(/linkedin\.com\/in\/([^/?#]+)/i)[1]; author.socials.push('linkedin'); }
+    else if (/github\.com\/([^/?#]+)/i.test(u)) { author.github = u; author.github_username = u.match(/github\.com\/([^/?#]+)/i)[1]; author.socials.push('github'); }
     else author.links.push({ label: plain(label[0]), url: u });
   }
 

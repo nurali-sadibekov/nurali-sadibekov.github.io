@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $a := (partial "resume.html" .).author }}
-{{ $card := "contact-link flex items-center gap-4 p-4 rounded-lg bg-bg-primary-light dark:bg-bg-secondary-dark border border-border-primary-light dark:border-border-primary-dark hover:border-accent-light dark:hover:border-accent-dark transition-all duration-300" }}
+{{ $card := "contact-link flex items-center gap-4 p-4 rounded-lg bg-bg-primary-light dark:bg-bg-secondary-dark border border-border-primary-light dark:border-border-primary-dark hover:border-neutral-500 dark:hover:border-white transition-all duration-300" }}
 {{ $icon := "w-7 h-7 text-text-secondary-light dark:text-text-secondary-dark shrink-0" }}
 <div class="max-w-4xl mx-auto px-4 py-12">
     <h1 class="text-5xl font-bold mb-6 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
