@@ -2,7 +2,7 @@
 {{ $r := partial "resume.html" . }}
 {{ $author := $r.author }}
 {{ $cs := hugo.Data.coming_soon | default (dict "blurred" slice) }}
-<div class="w-full md:w-4/5 lg:w-3/5 mx-auto px-4 md:px-14 pt-12 pb-4 [&>section:last-child]:mb-0">
+<div class="page-container [&>section:last-child]:mb-0 pt-12 pb-4">
     {{ if not (hugo.Data.resume) }}
     <div class="mb-8 max-w-3xl p-4 rounded-lg border border-yellow-500 text-yellow-600 dark:text-yellow-400">
         No resume data found. Run <code>encrypt.bat</code> (with your main.tex), then <code>preview.bat</code>. See UPDATING.md.
