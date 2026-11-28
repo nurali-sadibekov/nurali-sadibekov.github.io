@@ -178,6 +178,8 @@ function parseSkills(body) {
 
 // ---------------------------------------------------------------- main
 
+const stripItems = (e) => ({ ...e, items: [] });
+
 export function parseResume(tex) {
   const doc = /\\begin\{document\}([\s\S]*)\\end\{document\}/.exec(tex);
   if (!doc) throw new Error('Could not find \\begin{document} ... \\end{document} in main.tex.');
@@ -220,15 +222,17 @@ export function parseResume(tex) {
   for (const sec of sections) {
     const t = sec.title.toLowerCase();
     if (EXCLUDED_SECTIONS.some((w) => t.includes(w))) continue;
-    if (/summary|objective|profile/.test(t)) data.summary = clean(sec.body);
+    // Summary text is intentionally NOT published (data.summary stays empty).
+    if (/summary|objective|profile/.test(t)) continue;
     else if (/skill/.test(t)) data.skills = parseSkills(sec.body);
-    else if (/education/.test(t)) data.education = parseEntries(sec.body, 'education');
+    // Education / experience bullet descriptions are intentionally NOT published.
+    else if (/education/.test(t)) data.education = parseEntries(sec.body, 'education').map(stripItems);
     else if (/project/.test(t)) {
       data.projects = parseEntries(sec.body, 'project').map((p) => {
         const link = p.items.map((x) => /\]\((https?:[^)]+)\)/.exec(x)).find(Boolean);
         return link ? { ...p, link: link[1] } : p;
       });
-    } else if (/experience|employment|work/.test(t)) data.experience = parseEntries(sec.body, 'experience');
+    } else if (/experience|employment|work/.test(t)) data.experience = parseEntries(sec.body, 'experience').map(stripItems);
     else {
       const entries = parseEntries(sec.body, 'other');
       data.sections.push(entries.length ? { title: sec.title, entries } : { title: sec.title, text: clean(sec.body) });
