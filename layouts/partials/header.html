@@ -81,6 +81,8 @@
             padding-left: 1rem;
             padding-right: 1rem;
         }
+        .nav-link.nav-link-active { color: #ffffff !important; }
+        html:not(.dark) .nav-link.nav-link-active { color: #111827 !important; }
         .site-logo {
             font-family: 'Jane Austen', cursive;
         }
@@ -156,7 +158,7 @@
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex flex-wrap justify-center items-center gap-4 md:gap-6">
                 {{ range .Site.Menus.main }}
-                <a href="{{ .URL | absURL }}" class="nav-link inline-block text-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-white transition-colors duration-300 {{ if or ($.Page.IsMenuCurrent "main" .) ($.Page.HasMenuCurrent "main" .) }}text-accent-light dark:text-accent-dark font-semibold{{ end }}">{{ .Name }}</a>
+                <a href="{{ .URL | absURL }}" class="nav-link inline-block text-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-white transition-colors duration-300 {{ if or ($.Page.IsMenuCurrent "main" .) ($.Page.HasMenuCurrent "main" .) }}text-accent-light dark:text-accent-dark font-semibold{{ end }}{{ if and (ne .URL "/") (hasPrefix $.Page.RelPermalink .URL) }} nav-link-active{{ end }}">{{ .Name }}</a>
                 {{ end }}
             </nav>
             <div class="hidden md:flex justify-end items-center">
@@ -242,6 +244,11 @@
         if (url.origin !== location.origin) return;
         if (url.pathname === location.pathname && url.search === location.search) return;
         e.preventDefault();
+        // Mark the clicked nav link active immediately, without waiting for the new page
+        if (a.classList.contains('nav-link')) {
+            document.querySelectorAll('.nav-link-active').forEach(function (el) { el.classList.remove('nav-link-active'); });
+            a.classList.add('nav-link-active');
+        }
         document.documentElement.classList.add('page-leaving');
         setTimeout(function () { location.href = url.href; }, 600);
     });
