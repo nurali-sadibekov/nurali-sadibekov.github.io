@@ -39,7 +39,8 @@
             transform-origin: left;
             transition: transform 0.3s ease;
         }
-        .nav-link:hover::after {
+        .nav-link:hover::after,
+        .nav-link-active::after {
             transform: scaleX(1);
         }
         /* Always reserve the scrollbar space so pages with/without scroll line up */
@@ -49,7 +50,7 @@
         .reveal {
             opacity: 0;
             transform: translateY(32px);
-            transition: opacity 1.2s ease, transform 1.2s ease;
+            transition: opacity 0.5s ease, transform 0.5s ease;
         }
         .reveal.is-visible {
             opacity: 1;
@@ -61,10 +62,10 @@
             to { opacity: 1; }
         }
         main, footer {
-            animation: page-in 0.9s ease backwards;
+            animation: page-in 0.5s ease backwards;
         }
         main, footer {
-            transition: opacity 0.6s ease;
+            transition: opacity 0.5s ease;
         }
         html.page-leaving main, html.page-leaving footer {
             opacity: 0;
@@ -250,7 +251,7 @@
             a.classList.add('nav-link-active');
         }
         document.documentElement.classList.add('page-leaving');
-        setTimeout(function () { location.href = url.href; }, 600);
+        setTimeout(function () { location.href = url.href; }, 500);
     });
     // Restore when coming back via the browser's back/forward cache
     window.addEventListener('pageshow', function (e) {
