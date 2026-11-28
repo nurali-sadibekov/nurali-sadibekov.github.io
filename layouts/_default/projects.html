@@ -1,9 +1,10 @@
 {{ define "main" }}
 {{ $r := partial "resume.html" . }}
+{{ $cs := hugo.Data.coming_soon | default (dict "blurred" slice) }}
 <div class="w-full md:w-3/4 lg:w-1/2 mx-auto px-4 py-12">
     <h1 class="text-3xl md:text-5xl font-bold mb-8 md:mb-12 text-text-primary-light dark:text-text-primary-dark">{{ .Title }}</h1>
     <div class="grid grid-cols-1 gap-6 md:gap-8 max-w-3xl mx-auto">
-        {{ range $r.projects }}{{ partial "project-card.html" . }}{{ else }}
+        {{ range $i, $p := $r.projects }}{{ partial "project-card.html" (merge (dict "blurred" (in $cs.blurred (add $i 1)) "blurText" ($cs.text | default "Coming soon")) $p) }}{{ else }}
         <p class="text-text-secondary-light dark:text-text-secondary-dark">No projects listed yet.</p>
         {{ end }}
     </div>

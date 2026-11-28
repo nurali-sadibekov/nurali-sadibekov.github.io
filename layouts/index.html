@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $r := partial "resume.html" . }}
 {{ $author := $r.author }}
+{{ $cs := hugo.Data.coming_soon | default (dict "blurred" slice) }}
 <div class="w-full md:w-4/5 lg:w-3/5 mx-auto px-4 md:px-14 pt-12 pb-4 [&>section:last-child]:mb-0">
     {{ if not (hugo.Data.resume) }}
     <div class="mb-8 max-w-3xl p-4 rounded-lg border border-yellow-500 text-yellow-600 dark:text-yellow-400">
@@ -18,7 +19,7 @@
                     {{ . }}
                 </p>
                 {{ end }}
-                {{ with $author.description }}<p class="text-xl mb-6 text-text-primary-light dark:text-text-primary-dark">{{ . }}</p>{{ end }}
+                {{ with $author.description }}<p class="text-xl mb-6 text-text-primary-light dark:text-text-primary-dark">{{ . | markdownify }}</p>{{ end }}
             </div>
             <div class="mt-8 md:mt-0 flex flex-wrap justify-center gap-3 md:absolute md:top-4 md:right-4 md:flex-nowrap md:justify-end">
                 {{ partial "social-icons.html" $author }}
@@ -51,7 +52,7 @@
     <section class="mb-20">
         <h2 class="text-2xl md:text-4xl font-bold mb-6 md:mb-8">{{ T "projectsTitle" }}</h2>
         <div class="grid grid-cols-1 gap-6 md:gap-8 max-w-3xl mx-auto">
-            {{ range first 3 . }}{{ partial "project-card.html" . }}{{ end }}
+            {{ range $i, $p := first 3 . }}{{ partial "project-card.html" (merge (dict "blurred" (in $cs.blurred (add $i 1)) "blurText" ($cs.text | default "Coming soon")) $p) }}{{ end }}
             {{ if gt (len .) 3 }}
             <div class="flex justify-center">
                 <a href="{{ "projects/" | absURL }}" class="text-accent-light dark:text-accent-dark hover:text-text-primary-light dark:hover:text-white transition-colors duration-200 text-lg">{{ T "viewAll" }}</a>

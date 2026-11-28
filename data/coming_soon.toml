@@ -1,0 +1,15 @@
+# Projects to blur out with a centered "Coming soon" overlay.
+#
+# Positions are 1-based, in the order projects appear on the site:
+#   1 = first project, 2 = second project, 3 = third, ...
+# The blur hides all content of the card (title, dates, description, link).
+#
+# Examples:
+#   blurred = []        # nothing blurred
+#   blurred = [2]       # blur only the second project
+#   blurred = [1, 3]    # blur the first and third projects
+
+blurred = [1, 2]
+
+# Text shown in the middle of the blurred card.
+text = "Coming soon"
